@@ -53,7 +53,7 @@ defmodule Integrations.OpenMeteo.ForecasterTest do
                {:error,
                 %{
                   city: "São Paulo",
-                  message: "erro ao tentar consultar dados. Por favor, tente novamente"
+                  message: "Error when trying to fetch data. Please try again"
                 }}
     end
 
@@ -80,7 +80,7 @@ defmodule Integrations.OpenMeteo.ForecasterTest do
                {:error,
                 %{
                   city: "São Paulo",
-                  message: "erro ao tentar consultar dados. Por favor, tente novamente"
+                  message: "Error when trying to fetch data. Please try again"
                 }}
     end
   end

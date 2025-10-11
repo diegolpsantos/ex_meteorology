@@ -46,7 +46,7 @@ defmodule Contexts.TemperatureStatsTest do
             {:error,
              %{
                city: "Belo Horizonte",
-               message: "erro ao tentar consultar dados. Por favor, tente novamente"
+               message: "Error when trying to fetch data. Please try again"
              }}
 
           _ ->
@@ -58,10 +58,36 @@ defmodule Contexts.TemperatureStatsTest do
                {:ok, %{city_name: "São Paulo", max_temp_avg: 26.1}},
                {:error,
                 %{
-                  message: "erro ao tentar consultar dados. Por favor, tente novamente",
+                  message: "Error when trying to fetch data. Please try again",
                   city_name: "Belo Horizonte"
                 }},
                {:ok, %{city_name: "Curitiba", max_temp_avg: 23.0}}
+             ]
+    end
+
+    test "when next_days_count is zero" do
+      expect(Integrations.Forecaster.ForecasterMock, :get_max_temps, 3, fn %{
+                                                                             city: cityname,
+                                                                             lat: _,
+                                                                             long: _
+                                                                           } ->
+        case cityname do
+          "São Paulo" ->
+            {:ok, %{city: "São Paulo", max_temps: [24.2, 28.1, 25.3, 25.2, 24.0, 29.9, 31.5]}}
+
+          "Belo Horizonte" ->
+            {:ok,
+             %{city: "Belo Horizonte", max_temps: [27.0, 29.5, 30.2, 28.3, 28.3, 29.0, 30.3]}}
+
+          _ ->
+            {:ok, %{city: "Curitiba", max_temps: [21.0, 20.5, 24.0, 23.5, 22.7, 26.3, 27.8]}}
+        end
+      end)
+
+      assert TemperatureStats.get_max_average_for_the_next(0) == [
+               {:error, %{city_name: "São Paulo", message: "No temperature data"}},
+               {:error, %{city_name: "Belo Horizonte", message: "No temperature data"}},
+               {:error, %{city_name: "Curitiba", message: "No temperature data"}}
              ]
     end
   end

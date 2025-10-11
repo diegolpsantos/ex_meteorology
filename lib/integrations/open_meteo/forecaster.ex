@@ -22,8 +22,7 @@ defmodule Integrations.OpenMeteo.Forecaster do
       {:ok, %{city: city, max_temps: max_temps}}
     else
       _ ->
-        {:error,
-         %{city: city, message: "erro ao tentar consultar dados. Por favor, tente novamente"}}
+        {:error, %{city: city, message: "Error when trying to fetch data. Please try again"}}
     end
   end
 

@@ -33,7 +33,7 @@ defmodule ExMeteorologyTest do
       {:error,
        %{
          city: "Belo Horizonte",
-         message: "erro ao tentar consultar dados. Por favor, tente novamente"
+         message: "Error when trying to fetch data. Please try again"
        }}
     end)
     |> expect(:get_max_temps, 1, fn %{city: "Curitiba"} ->
@@ -41,6 +41,6 @@ defmodule ExMeteorologyTest do
     end)
 
     assert ExMeteorology.execute() ==
-             "São Paulo: 26.1°C\nBelo Horizonte: erro ao tentar consultar dados. Por favor, tente novamente\nCuritiba: 23.0°C\n"
+             "São Paulo: 26.1°C\nBelo Horizonte: Error when trying to fetch data. Please try again\nCuritiba: 23.0°C\n"
   end
 end
