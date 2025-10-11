@@ -17,8 +17,12 @@ defmodule ExMeteorology do
 
   def execute do
     max_day_to_take()
-    |> Contexts.TemperatureStats.get_max_average_for_the_next()
+    |> Contexts.TemperatureStats.max_average_temps()
     |> format()
+  end
+
+  defp format([]) do
+    "No result"
   end
 
   defp format(results) do

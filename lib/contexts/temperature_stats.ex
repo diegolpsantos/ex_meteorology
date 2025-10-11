@@ -4,16 +4,24 @@ defmodule Contexts.TemperatureStats do
   for a set of cities over the upcoming days, using data provided by a configured forecasting module.
   """
 
-  @spec get_max_average_for_the_next(next_days_count :: integer()) ::
+  @spec max_average_temps(integer()) ::
           [
             {:ok, %{city_name: String.t(), max_temp_avg: float()}}
             | {:error, %{city_name: String.t(), message: String.t()}}
           ]
           | []
-  def get_max_average_for_the_next(next_days_count \\ 6) do
+  def max_average_temps(next_days_count \\ 6)
+
+  def max_average_temps(next_days_count)
+      when next_days_count > 0 do
     get_data()
-    |> call_max_temp
+    |> call_max_temp()
     |> Enum.map(&calculate_max_temp_average(&1, next_days_count))
+  end
+
+  def max_average_temps(next_days_count)
+      when next_days_count <= 0 do
+    []
   end
 
   defp call_max_temp(datas) do
@@ -24,13 +32,8 @@ defmodule Contexts.TemperatureStats do
 
   defp calculate_max_temp_average({:ok, %{city: city, max_temps: max_temps}}, next_days_count) do
     next_day_max_temp = Enum.take(max_temps, next_days_count)
-
-    if length(next_day_max_temp) > 0 do
-      avg = Enum.sum(next_day_max_temp) / length(next_day_max_temp)
-      {:ok, %{city_name: city, max_temp_avg: Float.round(avg, 1)}}
-    else
-      {:error, %{city_name: city, message: "No temperature data"}}
-    end
+    avg = Enum.sum(next_day_max_temp) / length(next_day_max_temp)
+    {:ok, %{city_name: city, max_temp_avg: Float.round(avg, 1)}}
   end
 
   defp calculate_max_temp_average({:error, %{city: city, message: message}}, _),

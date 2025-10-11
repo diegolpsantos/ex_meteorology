@@ -4,7 +4,7 @@ defmodule Contexts.TemperatureStatsTest do
 
   alias Contexts.TemperatureStats
 
-  describe "get_max_average_for_the_next/1" do
+  describe "max_average_temps/1" do
     test "when success request" do
       expect(Integrations.Forecaster.ForecasterMock, :get_max_temps, 3, fn %{
                                                                              city: cityname,
@@ -24,7 +24,7 @@ defmodule Contexts.TemperatureStatsTest do
         end
       end)
 
-      assert TemperatureStats.get_max_average_for_the_next(6) == [
+      assert TemperatureStats.max_average_temps(6) == [
                {:ok, %{city_name: "São Paulo", max_temp_avg: 26.1}},
                {:ok, %{city_name: "Belo Horizonte", max_temp_avg: 28.7}},
                {:ok, %{city_name: "Curitiba", max_temp_avg: 23.0}}
@@ -54,7 +54,7 @@ defmodule Contexts.TemperatureStatsTest do
         end
       end)
 
-      assert TemperatureStats.get_max_average_for_the_next(6) == [
+      assert TemperatureStats.max_average_temps(6) == [
                {:ok, %{city_name: "São Paulo", max_temp_avg: 26.1}},
                {:error,
                 %{
@@ -84,11 +84,7 @@ defmodule Contexts.TemperatureStatsTest do
         end
       end)
 
-      assert TemperatureStats.get_max_average_for_the_next(0) == [
-               {:error, %{city_name: "São Paulo", message: "No temperature data"}},
-               {:error, %{city_name: "Belo Horizonte", message: "No temperature data"}},
-               {:error, %{city_name: "Curitiba", message: "No temperature data"}}
-             ]
+      assert TemperatureStats.max_average_temps(0) == []
     end
   end
 end
