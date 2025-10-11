@@ -1,18 +1,36 @@
 defmodule ExMeteorology do
   @moduledoc """
-  Documentation for `ExMeteorology`.
+  Main entry point for the ExMeteorology application.
+
+  ExMeteorology is a weather forecasting application that retrieves and analyzes
+  maximum temperature data for multiple cities. It calculates average maximum
+  temperatures over a configurable period and presents the results in a formatted
+  output.
+
+  ## Overview
+
+  The module orchestrates the weather data retrieval process by:
+  1. Fetching maximum temperature forecasts for configured cities
+  2. Computing average maximum temperatures over the next 6 days
+  3. Formatting the results into a human-readable string output
   """
 
-  @doc """
-  Hello world.
-
-  ## Examples
-
-      iex> ExMeteorology.hello()
-      :world
-
-  """
-  def hello do
-    :world
+  def execute do
+    max_day_to_take()
+    |> Contexts.TemperatureStats.get_max_average_for_the_next()
+    |> format()
   end
+
+  defp format(results) do
+    Enum.reduce(results, "", fn result, acc ->
+      acc <> write_message(result)
+    end)
+  end
+
+  defp write_message({:ok, %{city_name: city, max_temp_avg: max_temp_avg}}),
+    do: "#{city}: #{max_temp_avg}°C\n"
+
+  defp write_message({:error, %{city_name: city, message: message}}), do: "#{city}: #{message}\n"
+
+  defp max_day_to_take, do: 6
 end
