@@ -1,5 +1,5 @@
 defmodule TemperatureStatsTest do
-  use ExUnit.Case, async: false
+  use ExUnit.Case
   import Mox
 
   alias TemperatureStats

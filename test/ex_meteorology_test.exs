@@ -1,5 +1,5 @@
 defmodule ExMeteorologyTest do
-  use ExUnit.Case, async: false
+  use ExUnit.Case
   import Mox
 
   test "when success request" do
