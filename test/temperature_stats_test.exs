@@ -14,14 +14,19 @@ defmodule TemperatureStatsTest do
                                                                                   } ->
         case cityname do
           "São Paulo" ->
-            {:ok, %{city: "São Paulo", max_temps: [24.2, 28.1, 25.3, 25.2, 24.0, 29.9, 31.5]}}
+            {:ok,
+             %{city: "São Paulo", max_temperatures: [24.2, 28.1, 25.3, 25.2, 24.0, 29.9, 31.5]}}
 
           "Belo Horizonte" ->
             {:ok,
-             %{city: "Belo Horizonte", max_temps: [27.0, 29.5, 30.2, 28.3, 28.3, 29.0, 30.3]}}
+             %{
+               city: "Belo Horizonte",
+               max_temperatures: [27.0, 29.5, 30.2, 28.3, 28.3, 29.0, 30.3]
+             }}
 
           _ ->
-            {:ok, %{city: "Curitiba", max_temps: [21.0, 20.5, 24.0, 23.5, 22.7, 26.3, 27.8]}}
+            {:ok,
+             %{city: "Curitiba", max_temperatures: [21.0, 20.5, 24.0, 23.5, 22.7, 26.3, 27.8]}}
         end
       end)
 
@@ -41,7 +46,8 @@ defmodule TemperatureStatsTest do
                                              } ->
         case cityname do
           "São Paulo" ->
-            {:ok, %{city: "São Paulo", max_temps: [24.2, 28.1, 25.3, 25.2, 24.0, 29.9, 31.5]}}
+            {:ok,
+             %{city: "São Paulo", max_temperatures: [24.2, 28.1, 25.3, 25.2, 24.0, 29.9, 31.5]}}
 
           "Belo Horizonte" ->
             {:error,
@@ -51,7 +57,8 @@ defmodule TemperatureStatsTest do
              }}
 
           _ ->
-            {:ok, %{city: "Curitiba", max_temps: [21.0, 20.5, 24.0, 23.5, 22.7, 26.3, 27.8]}}
+            {:ok,
+             %{city: "Curitiba", max_temperatures: [21.0, 20.5, 24.0, 23.5, 22.7, 26.3, 27.8]}}
         end
       end)
 
@@ -75,14 +82,19 @@ defmodule TemperatureStatsTest do
                                                                                   } ->
         case cityname do
           "São Paulo" ->
-            {:ok, %{city: "São Paulo", max_temps: [24.2, 28.1, 25.3, 25.2, 24.0, 29.9, 31.5]}}
+            {:ok,
+             %{city: "São Paulo", max_temperatures: [24.2, 28.1, 25.3, 25.2, 24.0, 29.9, 31.5]}}
 
           "Belo Horizonte" ->
             {:ok,
-             %{city: "Belo Horizonte", max_temps: [27.0, 29.5, 30.2, 28.3, 28.3, 29.0, 30.3]}}
+             %{
+               city: "Belo Horizonte",
+               max_temperatures: [27.0, 29.5, 30.2, 28.3, 28.3, 29.0, 30.3]
+             }}
 
           _ ->
-            {:ok, %{city: "Curitiba", max_temps: [21.0, 20.5, 24.0, 23.5, 22.7, 26.3, 27.8]}}
+            {:ok,
+             %{city: "Curitiba", max_temperatures: [21.0, 20.5, 24.0, 23.5, 22.7, 26.3, 27.8]}}
         end
       end)
 

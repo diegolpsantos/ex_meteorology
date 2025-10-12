@@ -1,4 +1,4 @@
-defmodule Integrations.Forecaster do
+defmodule Integrations.ForecasterAPI do
   @moduledoc """
   Behaviour defining the interface for weather forecast API integrations.
 
@@ -14,7 +14,7 @@ defmodule Integrations.Forecaster do
 
   ### Usage
 
-  Modules implementing `Integrations.Forecaster` are expected to define the
+  Modules implementing `Integrations.ForecasterAPI` are expected to define the
   `get_max_temperatures/1` function, respecting the signature and contract defined here.
   """
   @callback get_max_temperatures(map()) :: {:ok, map()} | {:error, any()}

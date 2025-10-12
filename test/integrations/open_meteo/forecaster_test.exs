@@ -36,7 +36,7 @@ defmodule Integrations.OpenMeteo.ForecasterTest do
       )
 
       assert Forecaster.get_max_temperatures(input) ==
-               {:ok, %{city: "São Paulo", max_temps: [28.5, 29.3]}}
+               {:ok, %{city: "São Paulo", max_temperatures: [28.5, 29.3]}}
     end
 
     test "when get timezone fails", %{input: input} do

@@ -1,6 +1,6 @@
 defmodule Integrations.OpenMeteo.Forecaster do
   @moduledoc """
-  Implementation of the `Integrations.Forecaster` behaviour using the Open-Meteo API.
+  Implementation of the `Integrations.ForecasterAPI` behaviour using the Open-Meteo API.
 
   This module provides functionality to fetch maximum temperature forecasts using
   Open-Meteo services, including the Geocoding API to resolve timezones and the
@@ -12,14 +12,20 @@ defmodule Integrations.OpenMeteo.Forecaster do
   in the `:ex_meteorology` environment.
   """
 
-  @behaviour Integrations.Forecaster
+  @behaviour Integrations.ForecasterAPI
 
   @impl true
+  @spec get_max_temperatures(%{
+          :city => String.t(),
+          :lat => float(),
+          :lng => float()
+        }) ::
+          {:error, %{city: binary(), message: String.t()}}
+          | {:ok, %{city: binary(), max_temperatures: any()}}
   def get_max_temperatures(%{city: city, lat: lat, lng: lng}) do
     with {:ok, timezone} <- get_timezone(city),
-         {:ok, max_temps} <-
-           get_max_temperature(lat, lng, timezone) do
-      {:ok, %{city: city, max_temps: max_temps}}
+         {:ok, max_temperatures} <- get_max_temperature(lat, lng, timezone) do
+      {:ok, %{city: city, max_temperatures: max_temperatures}}
     else
       _ ->
         {:error, %{city: city, message: "Error when trying to fetch data. Please try again"}}
@@ -29,7 +35,7 @@ defmodule Integrations.OpenMeteo.Forecaster do
   defp get_timezone(city) do
     url = get_timezone_url(city)
 
-    case http_client().get(url) do
+    case client().get(url) do
       {:ok, %{status: 200, body: %{"results" => [first | _]}}} ->
         {:ok, Map.get(first, "timezone")}
 
@@ -42,9 +48,9 @@ defmodule Integrations.OpenMeteo.Forecaster do
   end
 
   defp get_max_temperature(lat, lng, timezone) do
-    url = get_max_temperature_url(timezone, lat, lng)
+    url = get_max_temperature_url(lat, lng, timezone)
 
-    case http_client().get(url) do
+    case client().get(url) do
       {:ok, %{status: 200, body: body}} ->
         {:ok, get_in(body, ["daily", "temperature_2m_max"])}
 
@@ -53,12 +59,12 @@ defmodule Integrations.OpenMeteo.Forecaster do
     end
   end
 
-  defp http_client, do: Application.get_env(:ex_meteorology, :http)
+  defp client, do: Application.get_env(:ex_meteorology, :http)
 
   defp get_timezone_url(city),
     do: "#{get_base_url_geocoding_api()}/search?name=#{URI.encode(city)}&count=1"
 
-  defp get_max_temperature_url(timezone, lat, lng),
+  defp get_max_temperature_url(lat, lng, timezone),
     do:
       "#{get_base_url_open_meteo_api()}/forecast?latitude=#{lat}&longitude=#{lng}&daily=temperature_2m_max&timezone=#{timezone}"
 
