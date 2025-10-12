@@ -4,10 +4,12 @@ defmodule Integrations.OpenMeteo.ForecasterTest do
 
   alias Integrations.OpenMeteo.Forecaster
 
-  describe "get_max_temps/1" do
-    test "when success request" do
-      input = %{city: "São Paulo", lat: -23.55, long: -46.63}
+  setup do
+    %{input: %{city: "São Paulo", lat: -23.55, lng: -46.63}}
+  end
 
+  describe "get_max_temperatures/1" do
+    test "when success request", %{input: input} do
       Integrations.HttpClientMock
       |> expect(
         :get,
@@ -33,13 +35,11 @@ defmodule Integrations.OpenMeteo.ForecasterTest do
         end
       )
 
-      assert Forecaster.get_max_temps(input) ==
+      assert Forecaster.get_max_temperatures(input) ==
                {:ok, %{city: "São Paulo", max_temps: [28.5, 29.3]}}
     end
 
-    test "when get timezone fails" do
-      input = %{city: "São Paulo", lat: -23.55, long: -46.63}
-
+    test "when get timezone fails", %{input: input} do
       Integrations.HttpClientMock
       |> expect(
         :get,
@@ -49,7 +49,7 @@ defmodule Integrations.OpenMeteo.ForecasterTest do
         end
       )
 
-      assert Forecaster.get_max_temps(input) ==
+      assert Forecaster.get_max_temperatures(input) ==
                {:error,
                 %{
                   city: "São Paulo",
@@ -57,9 +57,7 @@ defmodule Integrations.OpenMeteo.ForecasterTest do
                 }}
     end
 
-    test "when get max temperature fails" do
-      input = %{city: "São Paulo", lat: -23.55, long: -46.63}
-
+    test "when get max temperature fails", %{input: input} do
       Integrations.HttpClientMock
       |> expect(
         :get,
@@ -76,7 +74,7 @@ defmodule Integrations.OpenMeteo.ForecasterTest do
         end
       )
 
-      assert Forecaster.get_max_temps(input) ==
+      assert Forecaster.get_max_temperatures(input) ==
                {:error,
                 %{
                   city: "São Paulo",

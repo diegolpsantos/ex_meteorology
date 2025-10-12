@@ -15,10 +15,10 @@ defmodule Integrations.OpenMeteo.Forecaster do
   @behaviour Integrations.Forecaster
 
   @impl true
-  def get_max_temps(%{city: city, lat: lat, long: long}) do
+  def get_max_temperatures(%{city: city, lat: lat, lng: lng}) do
     with {:ok, timezone} <- get_timezone(city),
          {:ok, max_temps} <-
-           get_temperature_max(lat, long, timezone) do
+           get_max_temperature(lat, lng, timezone) do
       {:ok, %{city: city, max_temps: max_temps}}
     else
       _ ->
@@ -27,14 +27,11 @@ defmodule Integrations.OpenMeteo.Forecaster do
   end
 
   defp get_timezone(city) do
-    case http_client().get(
-           "#{get_base_url_geocoding_api()}/search?name=#{URI.encode(city)}&count=1"
-         ) do
-      {:ok, %{status: 200, body: %{"results" => results}}} ->
-        {:ok,
-         results
-         |> List.first()
-         |> Map.get("timezone")}
+    url = get_timezone_url(city)
+
+    case http_client().get(url) do
+      {:ok, %{status: 200, body: %{"results" => [first | _]}}} ->
+        {:ok, Map.get(first, "timezone")}
 
       {:ok, %{status: 404}} ->
         {:error, :integration_error}
@@ -44,15 +41,12 @@ defmodule Integrations.OpenMeteo.Forecaster do
     end
   end
 
-  defp get_temperature_max(lat, long, timezone) do
-    case http_client().get(
-           "#{get_base_url_open_meteo_api()}/forecast?latitude=#{lat}&longitude=#{long}&daily=temperature_2m_max&timezone=#{timezone}"
-         ) do
+  defp get_max_temperature(lat, lng, timezone) do
+    url = get_max_temperature_url(timezone, lat, lng)
+
+    case http_client().get(url) do
       {:ok, %{status: 200, body: body}} ->
         {:ok, get_in(body, ["daily", "temperature_2m_max"])}
-
-      {:ok, %{status: 404}} ->
-        {:error, :integration_error}
 
       error ->
         {:error, error}
@@ -60,6 +54,14 @@ defmodule Integrations.OpenMeteo.Forecaster do
   end
 
   defp http_client, do: Application.get_env(:ex_meteorology, :http)
+
+  defp get_timezone_url(city),
+    do: "#{get_base_url_geocoding_api()}/search?name=#{URI.encode(city)}&count=1"
+
+  defp get_max_temperature_url(timezone, lat, lng),
+    do:
+      "#{get_base_url_open_meteo_api()}/forecast?latitude=#{lat}&longitude=#{lng}&daily=temperature_2m_max&timezone=#{timezone}"
+
   defp get_base_url_open_meteo_api, do: "https://api.open-meteo.com/v1"
   defp get_base_url_geocoding_api, do: "https://geocoding-api.open-meteo.com/v1"
 end

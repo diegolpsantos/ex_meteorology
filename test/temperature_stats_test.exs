@@ -1,16 +1,17 @@
-defmodule Contexts.TemperatureStatsTest do
+defmodule TemperatureStatsTest do
   use ExUnit.Case, async: false
   import Mox
 
-  alias Contexts.TemperatureStats
+  alias TemperatureStats
 
   describe "max_average_temps/1" do
     test "when success request" do
-      expect(Integrations.Forecaster.ForecasterMock, :get_max_temps, 3, fn %{
-                                                                             city: cityname,
-                                                                             lat: _,
-                                                                             long: _
-                                                                           } ->
+      expect(Integrations.Forecaster.ForecasterMock, :get_max_temperatures, 3, fn %{
+                                                                                    city:
+                                                                                      cityname,
+                                                                                    lat: _,
+                                                                                    lng: _
+                                                                                  } ->
         case cityname do
           "São Paulo" ->
             {:ok, %{city: "São Paulo", max_temps: [24.2, 28.1, 25.3, 25.2, 24.0, 29.9, 31.5]}}
@@ -33,11 +34,11 @@ defmodule Contexts.TemperatureStatsTest do
 
     test "when failed one request" do
       Integrations.Forecaster.ForecasterMock
-      |> expect(:get_max_temps, 3, fn %{
-                                        city: cityname,
-                                        lat: _,
-                                        long: _
-                                      } ->
+      |> expect(:get_max_temperatures, 3, fn %{
+                                               city: cityname,
+                                               lat: _,
+                                               lng: _
+                                             } ->
         case cityname do
           "São Paulo" ->
             {:ok, %{city: "São Paulo", max_temps: [24.2, 28.1, 25.3, 25.2, 24.0, 29.9, 31.5]}}
@@ -66,11 +67,12 @@ defmodule Contexts.TemperatureStatsTest do
     end
 
     test "when next_days_count is zero" do
-      expect(Integrations.Forecaster.ForecasterMock, :get_max_temps, 3, fn %{
-                                                                             city: cityname,
-                                                                             lat: _,
-                                                                             long: _
-                                                                           } ->
+      expect(Integrations.Forecaster.ForecasterMock, :get_max_temperatures, 3, fn %{
+                                                                                    city:
+                                                                                      cityname,
+                                                                                    lat: _,
+                                                                                    lng: _
+                                                                                  } ->
         case cityname do
           "São Paulo" ->
             {:ok, %{city: "São Paulo", max_temps: [24.2, 28.1, 25.3, 25.2, 24.0, 29.9, 31.5]}}
