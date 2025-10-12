@@ -21,6 +21,7 @@ defmodule ExMeteorology.MixProject do
   # Run "mix help deps" to learn about dependencies.
   defp deps do
     [
+      {:credo, "~> 1.7", only: [:dev, :test], runtime: false},
       {:mox, "~> 1.1.0", only: :test},
       {:req, "~> 0.5.0"}
     ]
