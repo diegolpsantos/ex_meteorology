@@ -4,22 +4,22 @@ defmodule TemperatureStats do
   for a set of cities over the upcoming days, using data provided by a configured forecasting module.
   """
 
-  @spec max_average_temps(integer()) ::
+  @spec max_average_temperatures(integer()) ::
           [
             {:ok, %{city_name: String.t(), max_temp_avg: float()}}
             | {:error, %{city_name: String.t(), message: String.t()}}
           ]
           | []
-  def max_average_temps(next_days_count \\ 6)
+  def max_average_temperatures(next_days_count \\ 6)
 
-  def max_average_temps(next_days_count)
+  def max_average_temperatures(next_days_count)
       when next_days_count > 0 do
     get_data()
     |> call_max_temp()
     |> Enum.map(&calculate_max_temp_average(&1, next_days_count))
   end
 
-  def max_average_temps(next_days_count)
+  def max_average_temperatures(next_days_count)
       when next_days_count <= 0 do
     []
   end

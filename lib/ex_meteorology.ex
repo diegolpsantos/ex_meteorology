@@ -17,7 +17,7 @@ defmodule ExMeteorology do
 
   def execute do
     max_day_to_take()
-    |> TemperatureStats.max_average_temps()
+    |> TemperatureStats.max_average_temperatures()
     |> format()
   end
 

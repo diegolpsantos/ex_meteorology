@@ -4,7 +4,7 @@ defmodule TemperatureStatsTest do
 
   alias TemperatureStats
 
-  describe "max_average_temps/1" do
+  describe "max_average_temperatures/1" do
     test "when success request" do
       expect(Integrations.Forecaster.ForecasterMock, :get_max_temperatures, 3, fn %{
                                                                                     city:
@@ -25,7 +25,7 @@ defmodule TemperatureStatsTest do
         end
       end)
 
-      assert TemperatureStats.max_average_temps(6) == [
+      assert TemperatureStats.max_average_temperatures(6) == [
                {:ok, %{city_name: "São Paulo", max_temp_avg: 26.1}},
                {:ok, %{city_name: "Belo Horizonte", max_temp_avg: 28.7}},
                {:ok, %{city_name: "Curitiba", max_temp_avg: 23.0}}
@@ -55,7 +55,7 @@ defmodule TemperatureStatsTest do
         end
       end)
 
-      assert TemperatureStats.max_average_temps(6) == [
+      assert TemperatureStats.max_average_temperatures(6) == [
                {:ok, %{city_name: "São Paulo", max_temp_avg: 26.1}},
                {:error,
                 %{
@@ -86,7 +86,7 @@ defmodule TemperatureStatsTest do
         end
       end)
 
-      assert TemperatureStats.max_average_temps(0) == []
+      assert TemperatureStats.max_average_temperatures(0) == []
     end
   end
 end
